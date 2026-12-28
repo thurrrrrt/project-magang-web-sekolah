@@ -35,9 +35,7 @@ export const SchoolLogo: React.FC<SchoolLogoProps> = ({
     xl: 'text-sm sm:text-base'
   };
 
-  const logoUrl =
-    'https://smkn1jabon.sch.id/wp-content/uploads/2020/12/cropped-LOGO_SMKN_1_JABON_SIDOARJO-removebg-preview.png';
-  const fallbackLogoUrl = '/logo-smkn1-jabon.svg';
+  const logoUrl = '/logo-smkn1-jabon.jpg';
 
   return (
     <div className="flex items-center gap-3 select-none">
@@ -49,10 +47,6 @@ export const SchoolLogo: React.FC<SchoolLogoProps> = ({
           src={logoUrl}
           alt="Logo SMKN 1 Jabon Sidoarjo"
           className="w-full h-full object-contain drop-shadow-sm"
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = fallbackLogoUrl;
-          }}
         />
       </div>
 
