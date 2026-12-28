@@ -1,0 +1,6 @@
+{
+  "name": "Teknik Elektronika Industri - SMKN 1 Jabon",
+  "description": "Website Resmi Jurusan Teknik Elektronika Industri (TEI) SMK Negeri 1 Jabon Sidoarjo dengan profil, fasilitas lab, karya siswa, prestasi, alumni, dan portal admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
