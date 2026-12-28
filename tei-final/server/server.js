@@ -10,6 +10,7 @@ const PORT = Number(process.env.PORT || 4000);
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const JWT_SECRET = process.env.JWT_SECRET;
 
 if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !ADMIN_PASSWORD || !JWT_SECRET) {
@@ -260,7 +261,9 @@ async function collectionExists(collection) {
 app.get('/api/health', (_req,res)=>res.json({ok:true,service:'tei-smkn1jabon-api',database:'normalized-supabase',time:new Date().toISOString()}));
 
 app.post('/api/auth/login',(req,res)=>{
+  const username=String(req.body?.username||'');
   const password=String(req.body?.password||'');
+  if(username!==ADMIN_USERNAME) return res.status(401).json({error:'Username admin salah'});
   const passwordHash=crypto.createHash('sha256').update(password).digest();
   const adminHash=crypto.createHash('sha256').update(ADMIN_PASSWORD).digest();
   if(!crypto.timingSafeEqual(passwordHash,adminHash)) return res.status(401).json({error:'Password admin salah'});

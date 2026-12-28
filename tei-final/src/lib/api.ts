@@ -53,10 +53,10 @@ export type BootstrapResponse = {
 
 export const api = {
   bootstrap: () => request<BootstrapResponse>('/bootstrap'),
-  login: async (password: string) => {
+  login: async (username: string, password: string) => {
     const result = await request<{ token: string; expiresAt: string }>('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ password })
+      body: JSON.stringify({ username, password })
     });
     setAdminToken(result.token);
     return result;

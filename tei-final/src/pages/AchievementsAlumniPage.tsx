@@ -101,7 +101,7 @@ export const AchievementsAlumniPage: React.FC<AchievementsAlumniPageProps> = ({ 
 
   const handleQuickLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ok = await loginAdmin(authPassword);
+    const ok = await loginAdmin('admin', authPassword);
     if (ok) {
       setAuthModalOpen(false);
       setAuthPassword('');

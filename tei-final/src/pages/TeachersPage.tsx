@@ -170,11 +170,11 @@ export const TeachersPage: React.FC = () => {
     setEditingTeacherId(null);
   };
 
-  const handleAdminAuth = (e: React.FormEvent) => {
+  const handleAdminAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     const id = adminIdInput.trim() || 'admin';
     const pw = adminPin.trim();
-    if (loginAdmin(id, pw)) {
+    if (await loginAdmin(id, pw)) {
       setAuthModalOpen(false);
       setAdminIdInput('');
       setAdminPin('');

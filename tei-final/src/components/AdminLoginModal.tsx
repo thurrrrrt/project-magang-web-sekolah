@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
-import { Lock, Eye, EyeOff, X, ShieldAlert, KeyRound, CheckCircle2 } from 'lucide-react';
+import { Lock, Eye, EyeOff, X, ShieldAlert, KeyRound, CheckCircle2, UserRound } from 'lucide-react';
 import { SchoolLogo } from './SchoolLogo';
 
 interface AdminLoginModalProps {
@@ -11,6 +11,7 @@ interface AdminLoginModalProps {
 
 export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClose, onSuccess }) => {
   const { loginAdmin } = useData();
+  const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -23,25 +24,26 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
     e.preventDefault();
     setError('');
 
-    if (!password.trim()) {
-      setError('Silakan masukkan kata sandi / PIN admin.');
+    if (!username.trim() || !password.trim()) {
+      setError('Silakan masukkan username dan kata sandi / PIN admin.');
       return;
     }
 
     setIsSubmitting(true);
-    const success = await loginAdmin(password.trim());
+    const success = await loginAdmin(username.trim(), password.trim());
     setIsSubmitting(false);
 
     if (success) {
       setIsSuccess(true);
       setTimeout(() => {
         setIsSuccess(false);
+        setUsername('admin');
         setPassword('');
         onClose();
         onSuccess();
       }, 700);
     } else {
-      setError('Kata sandi / PIN salah. Periksa input dan coba lagi.');
+      setError('Username atau kata sandi / PIN salah. Periksa input dan coba lagi.');
     }
   };
 
@@ -86,6 +88,27 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
               )}
 
               <div>
+                <label htmlFor="admin-username" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Username Admin
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <UserRound className="w-4 h-4" />
+                  </div>
+                  <input
+                    id="admin-username"
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="Masukkan username admin..."
+                    autoComplete="username"
+                    className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    autoFocus
+                  />
+                </div>
+              </div>
+
+              <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Kata Sandi / PIN Admin
                 </label>
@@ -102,7 +125,6 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                     aria-label="Kata sandi atau PIN admin"
                     aria-describedby="admin-password-help"
                     className="w-full pl-9 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
-                    autoFocus
                   />
                   <button
                     type="button"

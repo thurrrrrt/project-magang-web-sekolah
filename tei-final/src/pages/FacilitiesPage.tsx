@@ -271,7 +271,7 @@ export const FacilitiesPage: React.FC = () => {
   // Handle Admin Quick Login
   const handleQuickLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const success = await loginAdmin(authPassword);
+    const success = await loginAdmin('admin', authPassword);
     if (success) {
       setAuthModalOpen(false);
       setAuthPassword('');

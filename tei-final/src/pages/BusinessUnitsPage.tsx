@@ -229,11 +229,11 @@ export const BusinessUnitsPage: React.FC<BusinessUnitsPageProps> = ({ onEditUnit
     }
   };
 
-  const handleQuickLogin = (e: React.FormEvent) => {
+  const handleQuickLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     const id = authId.trim() || 'admin';
     const pw = authPassword.trim();
-    const success = loginAdmin(id, pw);
+    const success = await loginAdmin(id, pw);
     if (success) {
       setAuthModalOpen(false);
       setAuthId('');

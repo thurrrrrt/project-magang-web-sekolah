@@ -362,7 +362,7 @@ export const RoboticsSpotlight: React.FC = () => {
   // Quick PIN login helper
   const handleQuickPinLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (await loginAdmin(pinInput)) {
+    if (await loginAdmin('admin', pinInput)) {
       setLoginPromptOpen(false);
       setPinInput('');
       setPinError(false);

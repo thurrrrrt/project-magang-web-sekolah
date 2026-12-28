@@ -68,7 +68,7 @@ interface DataContextType {
   toggleMessageStatus: (id: string) => void;
   deleteMessage: (id: string) => void;
   isAdminLoggedIn: boolean;
-  loginAdmin: (pass: string) => Promise<boolean>;
+  loginAdmin: (username: string, password: string) => Promise<boolean>;
   logoutAdmin: () => void;
   resetToDefaultData: () => void;
   exportDataJSON: () => void;
@@ -250,9 +250,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     api.deleteMessage(id).catch(error=>console.error('[TEI] Gagal hapus pesan:',error));
   };
 
-  const loginAdmin = async (pass:string) => {
+  const loginAdmin = async (username: string, password: string) => {
     try {
-      await api.login(pass);
+      await api.login(username, password);
       setIsAdminLoggedIn(true);
 
       // Autentikasi berhasil harus langsung membuat akses admin aktif.

@@ -217,7 +217,7 @@ export const HomePage: React.FC<HomePageProps> = ({ setActiveTab }) => {
 
   const handleAdminAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ok = await loginAdmin(authPassword);
+    const ok = await loginAdmin('admin', authPassword);
     if (ok) {
       setAuthModalOpen(false);
       setAuthPassword('');
