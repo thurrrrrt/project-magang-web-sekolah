@@ -35,7 +35,8 @@ export const SchoolLogo: React.FC<SchoolLogoProps> = ({
     xl: 'text-sm sm:text-base'
   };
 
-  const logoUrl = '/logo-smkn1-jabon.svg';
+  const logoUrl =
+    'https://smkn1jabon.sch.id/wp-content/uploads/2020/12/cropped-LOGO_SMKN_1_JABON_SIDOARJO-removebg-preview.png';
 
   return (
     <div className="flex items-center gap-3 select-none">
